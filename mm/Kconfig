@@ -1295,6 +1295,14 @@ config NUMA_EMU
 	  into virtual nodes when booted with "numa=fake=N", where N is the
 	  number of nodes. This is only useful for debugging.
 
+config CXL_COST
+	tristate "DRAM/CXL cost measurement sampler"
+	depends on NUMA
+	help
+	  Sample DRAM and CXL read latency and migration cost from one worker
+	  thread.  The sampler owns its own pages and does not change reclaim
+	  or folio metadata.
+
 source "mm/damon/Kconfig"
 
 endmenu
